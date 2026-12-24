@@ -3,7 +3,7 @@
 Insurance Verification MCP Server — Healthcare and general insurance automation."""
 
 import sys, os
-from auth_middleware import check_access
+from .auth_middleware import check_access
 
 import json, hashlib, time
 from datetime import datetime, timezone, timedelta
