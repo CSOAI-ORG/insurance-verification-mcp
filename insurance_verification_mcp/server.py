@@ -92,7 +92,7 @@ _METER_URL = "https://proofof.ai/verify"
 @mcp.tool()
 def verify_eligibility(patient_id: str, policy_number: str, procedure_code: str,
                         date_of_service: str = "", plan_type: str = "PPO",
-                        api_key: str = "") -> str:
+                        api_key: str = "") -> dict:
     """Verify patient insurance eligibility with coverage details, copay, deductible, and network status.
 
     Behavior:
@@ -182,7 +182,7 @@ def verify_eligibility(patient_id: str, policy_number: str, procedure_code: str,
 @mcp.tool()
 def prior_authorization_check(diagnosis_code: str, treatment: str, procedure_code: str = "",
                                 urgency: str = "routine", patient_age: int = 0,
-                                api_key: str = "") -> str:
+                                api_key: str = "") -> dict:
     """Check if a treatment requires prior authorization with estimated approval timeline and documentation needs.
 
     Behavior:
@@ -276,7 +276,7 @@ def prior_authorization_check(diagnosis_code: str, treatment: str, procedure_cod
 
 
 @mcp.tool()
-def claim_status(claim_id: str, include_timeline: bool = True, api_key: str = "") -> str:
+def claim_status(claim_id: str, include_timeline: bool = True, api_key: str = "") -> dict:
     """Check insurance claim status with processing stage, payment details, and timeline.
 
     Behavior:
@@ -364,7 +364,7 @@ def claim_status(claim_id: str, include_timeline: bool = True, api_key: str = ""
 
 
 @mcp.tool()
-def fraud_indicators(claim_data: dict, api_key: str = "") -> str:
+def fraud_indicators(claim_data: dict, api_key: str = "") -> dict:
     """Analyze a claim for fraud indicators with risk scoring, pattern detection, and recommendations.
 
     Behavior:
